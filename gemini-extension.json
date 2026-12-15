@@ -1,6 +1,6 @@
 {
   "name": "code4",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Work with Code4 issues, code reviews, pipelines, deployments and team knowledge from Gemini CLI.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

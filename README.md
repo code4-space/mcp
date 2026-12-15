@@ -21,7 +21,7 @@ This repository holds the public listing files for MCP directories and clients: 
 | Sign-in | OAuth 2.1 with your Code4 account |
 | Recommended server name | `c4` |
 | Registry name | `space.code4/mcp` |
-| Tools | more than 200 |
+| Tools | 112, grouped by operation |
 
 ## Contents
 
@@ -147,7 +147,7 @@ Or in `.vscode/mcp.json`:
 }
 ```
 
-VS Code sends at most 128 tools per request. Code4 has more, so open **Configure Tools** in the chat view and keep the groups you need.
+VS Code sends at most 128 tools per request. Code4 lists 112, so they fit; if you use other servers too, open **Configure Tools** in the chat view and keep the tools you need.
 
 ### Gemini CLI
 
@@ -257,320 +257,127 @@ Any client that supports remote MCP servers with OAuth can connect. Most accept 
 
 ## Tools
 
-The server has more than 200 tools. Each tool has a human-readable title and MCP annotations: read-only tools carry `readOnlyHint`, and tools that may overwrite, remove or irreversibly change data carry `destructiveHint`. The lists below are grouped by area; **read** marks a read-only tool, **write** marks a tool that only adds data or sets a state mark (done, viewed, order), **destructive** marks a tool with `destructiveHint`.
+The server lists 112 tools. Related operations are grouped into one tool with a required `method` parameter: for example, `time_write` with `method: "start_timer"` starts a timer, and `review_read` with `method: "get_code_review"` reads a merge request. A group never mixes reads with writes. Each tool has a human-readable title and MCP annotations: read-only tools carry `readOnlyHint`, and tools that may overwrite, remove or irreversibly change data carry `destructiveHint`.
+
+In the table, **read** marks a read-only tool and **write** a tool that changes data; **destructive** means it carries `destructiveHint`. The last column lists the values of `method` for a grouped tool.
 
 <details>
-<summary><b>Issues</b> (40)</summary>
+<summary><b>All tools</b> (112)</summary>
 
-| Tool | Title | Kind |
-|---|---|---|
-| `list_issues` | List issues | read |
-| `get_issue` | Get issue | read |
-| `list_issue_statuses` | List issue statuses | read |
-| `create_issue` | Create issue | write |
-| `create_subtask` | Create subtask | write |
-| `create_subtasks` | Create subtasks in bulk | write |
-| `set_issue_parents` | Set issue parents | destructive |
-| `list_checklist` | List issue checklist | read |
-| `add_checklist` | Add checklist items | write |
-| `complete_checklist_items` | Check off checklist items | write |
-| `update_checklist_item` | Update checklist item | destructive |
-| `delete_checklist_item` | Delete checklist item | destructive |
-| `promote_checklist_item` | Turn checklist item into issue | destructive |
-| `update_issue` | Update issue | destructive |
-| `comment_issue` | Comment on issue | write |
-| `list_issue_comments` | List issue comments | read |
-| `update_issue_comment` | Edit my issue comment | destructive |
-| `delete_issue_comment` | Delete my issue comment | destructive |
-| `toggle_reaction` | Toggle reaction | destructive |
-| `list_boards` | List boards | read |
-| `list_issue_boards` | List boards of an issue | read |
-| `add_issue_to_board` | Add issue to board | write |
-| `remove_issue_from_board` | Remove issue from board | destructive |
-| `bulk_update_issues` | Update issues in bulk | destructive |
-| `bulk_delete_issues` | Delete issues in bulk | destructive |
-| `delete_issue` | Delete issue | destructive |
-| `list_deleted_issues` | List deleted issues | read |
-| `restore_issue` | Restore deleted issue | write |
-| `purge_issue` | Permanently erase issue | destructive |
-| `list_project_tags` | List project tags | read |
-| `move_issue` | Move issue to another project | destructive |
-| `list_issue_code_links` | List issue code links | read |
-| `link_issue_code` | Link code to issue | write |
-| `unlink_issue_code` | Unlink code from issue | destructive |
-| `list_issue_watchers` | List issue watchers | read |
-| `add_issue_watcher` | Add issue watcher | write |
-| `remove_issue_watcher` | Remove issue watcher | destructive |
-| `list_description_versions` | List issue history versions | read |
-| `get_description_version` | Get issue history version | read |
-| `restore_description_version` | Restore issue history version | destructive |
-
-</details>
-
-<details>
-<summary><b>Issue fields, statuses and boards</b> (22)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `list_issue_fields` | List issue fields | read |
-| `create_issue_field` | Create issue field | write |
-| `update_issue_field` | Update issue field | destructive |
-| `delete_issue_field` | Delete issue field | destructive |
-| `reorder_issue_fields` | Reorder issue fields | write |
-| `add_issue_field_option` | Add issue field option | write |
-| `update_issue_field_option` | Update issue field option | destructive |
-| `delete_issue_field_option` | Delete issue field option | destructive |
-| `reorder_issue_field_options` | Reorder issue field options | write |
-| `set_issue_custom_values` | Set issue custom field values | destructive |
-| `create_issue_status` | Create issue status | write |
-| `update_issue_status` | Update issue status | destructive |
-| `delete_issue_status` | Delete issue status | destructive |
-| `reorder_issue_statuses` | Reorder issue statuses | write |
-| `get_status_usage` | Get issue status usage | read |
-| `reassign_issue_status` | Move all issues to another status | destructive |
-| `get_board` | Get board | read |
-| `create_board` | Create board | write |
-| `update_board` | Update board | destructive |
-| `set_board_columns` | Set board columns | destructive |
-| `delete_board` | Delete board | destructive |
-| `set_card_rank` | Reorder board card | write |
-
-</details>
-
-<details>
-<summary><b>Sprints</b> (9)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `list_sprints` | List sprints | read |
-| `create_sprint` | Create sprint | destructive |
-| `update_sprint` | Update sprint | destructive |
-| `start_sprint` | Start sprint | destructive |
-| `complete_sprint` | Complete sprint | destructive |
-| `delete_sprint` | Delete sprint | destructive |
-| `add_issue_to_sprint` | Add issue to sprint | write |
-| `remove_issue_from_sprint` | Remove issue from sprint | destructive |
-| `carry_over_sprint_issues` | Carry over sprint issues | destructive |
-
-</details>
-
-<details>
-<summary><b>Code review</b> (24)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `list_code_reviews` | List code reviews | read |
-| `get_code_review` | Get code review | read |
-| `get_code_review_diff` | Get full code review diff | read |
-| `get_review_outline` | Get code review outline | read |
-| `get_code_review_changes` | List code review changed files | read |
-| `get_code_review_commits` | List code review commits | read |
-| `get_code_review_message` | Get code review message | read |
-| `get_code_review_messages` | List code review discussion | read |
-| `get_review_patch` | Get code review patch | read |
-| `get_review_merge_policy` | Check if code review can merge | read |
-| `list_review_viewed_files` | List viewed review files | read |
-| `list_review_issues` | List issues linked to review | read |
-| `create_code_review` | Create merge request | write |
-| `reply_code_review` | Reply in code review | write |
-| `set_review_file_viewed` | Mark review file as viewed | write |
-| `set_code_review_status` | Set code review status | destructive |
-| `set_code_review_reviewers` | Set code review reviewers | destructive |
-| `add_code_review_reviewer` | Add code review reviewer | destructive |
-| `remove_code_review_reviewer` | Remove code review reviewer | destructive |
-| `set_my_review_status` | Set my reviewer verdict | write |
-| `finish_review_work` | Hand review back to reviewers | write |
-| `resume_review_work` | Take review back to fix | write |
-| `merge_code_review` | Merge code review | destructive |
-| `delete_code_review` | Delete code review | destructive |
-
-</details>
-
-<details>
-<summary><b>Repositories and code</b> (21)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `get_repository` | Get repository | read |
-| `get_repository_url` | Get repository clone URL | read |
-| `list_branches` | List branches | read |
-| `get_branch` | Get branch | read |
-| `list_refs` | List branches and tags | read |
-| `list_commits` | List commits | read |
-| `get_commit_diff` | Get commit diff | read |
-| `get_commit_patch` | Get commit patch | read |
-| `compare_refs` | Compare branches or commits | read |
-| `list_repo_files` | List repository directory | read |
-| `read_repo_file` | Read repository file | read |
-| `search_repo_files` | Search repository files by path | read |
-| `search_repo_code` | Search repository code | read |
-| `find_symbol` | Find symbol definition | read |
-| `list_file_commits` | List file history | read |
-| `blame_repo_file` | Blame repository file | read |
-| `explain_code_history` | Explain code history | read |
-| `commit_repo_files` | Commit files to repository | destructive |
-| `merge_branch` | Merge branch without review | destructive |
-| `rebase_branch` | Rebase branch | destructive |
-| `delete_branch` | Delete branch | destructive |
-
-</details>
-
-<details>
-<summary><b>CI/CD pipelines</b> (10)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `list_pipelines` | List pipelines | read |
-| `list_pipeline_runs` | List pipeline runs | read |
-| `get_pipeline_run` | Get pipeline run | read |
-| `get_step_logs` | Get pipeline step logs | read |
-| `get_run_logs` | Get pipeline run logs | read |
-| `get_run_tests` | Get pipeline run test results | read |
-| `run_pipeline` | Run pipeline | destructive |
-| `cancel_pipeline_run` | Cancel pipeline run | destructive |
-| `rerun_pipeline_run` | Rerun pipeline run | destructive |
-| `rerun_step` | Rerun pipeline step | destructive |
-
-</details>
-
-<details>
-<summary><b>Environments and deployments</b> (22)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `list_environments` | List environments | read |
-| `list_clusters` | List clusters | read |
-| `list_namespace_options` | List namespace options | read |
-| `list_deployments` | List deployments | read |
-| `get_deployment` | Get deployment | read |
-| `get_deployment_changes` | Get deployment changes | read |
-| `preview_deployment` | Preview deployment | read |
-| `preview_rollback` | Preview service rollback | read |
-| `compare_environments` | Compare environments | read |
-| `get_service_declaration` | Get service declaration | read |
-| `get_service_operations` | List service operations | read |
-| `get_service_operation` | Get service operation | read |
-| `get_service_pods` | Get service pods | read |
-| `get_service_logs` | Get service logs | read |
-| `create_environment` | Create environment | write |
-| `deploy_service` | Deploy service | destructive |
-| `approve_deployment` | Approve deployment | destructive |
-| `rollback_service` | Roll back service | destructive |
-| `restart_service` | Restart service | destructive |
-| `scale_service` | Scale service | destructive |
-| `promote_environment` | Promote between environments | destructive |
-| `update_environment_config` | Replace environment config | destructive |
-
-</details>
-
-<details>
-<summary><b>Packages and secrets</b> (7)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `list_packages` | List packages | read |
-| `list_package_versions` | List package versions | read |
-| `list_package_files` | List package files | read |
-| `get_package_download_url` | Get package download link | read |
-| `list_secrets` | List secret names | read |
-| `set_secret` | Set secret | destructive |
-| `delete_secret` | Delete secret | destructive |
-
-</details>
-
-<details>
-<summary><b>Documents</b> (18)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `list_document_folders` | List document folders | read |
-| `list_documents` | List documents | read |
-| `get_document` | Get document | read |
-| `list_document_revisions` | List document revisions | read |
-| `get_document_revision` | Get document revision | read |
-| `create_document` | Create document | write |
-| `update_document` | Update document | destructive |
-| `move_document` | Move document | destructive |
-| `archive_document` | Archive document | destructive |
-| `restore_document` | Restore document | write |
-| `delete_document` | Delete document | destructive |
-| `restore_document_revision` | Restore document revision | destructive |
-| `create_document_folder` | Create document folder | write |
-| `rename_document_folder` | Rename document folder | destructive |
-| `move_document_folder` | Move document folder | destructive |
-| `archive_document_folder` | Archive document folder | destructive |
-| `restore_document_folder` | Restore document folder | write |
-| `delete_document_folder` | Delete document folder | destructive |
-
-</details>
-
-<details>
-<summary><b>Knowledge and calls</b> (7)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `search_knowledge` | Search team knowledge | read |
-| `get_entity_context` | Get full context of an item | read |
-| `get_thread` | Get conversation thread | read |
-| `list_related` | List related items | read |
-| `find_by_reference` | Find by key or reference | read |
-| `read_call_transcript` | Read call transcript | read |
-| `read_call_analysis` | Read call summary | read |
-
-</details>
-
-<details>
-<summary><b>Projects, people, agent rules and skills</b> (22)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `whoami` | Get my profile | read |
-| `find_people` | Find people by name | read |
-| `resolve_people` | Resolve people by ID | read |
-| `list_projects` | List projects | read |
-| `get_project` | Get project | read |
-| `list_project_members` | List project members | read |
-| `list_repositories` | List repositories | read |
-| `create_project` | Create project | write |
-| `update_project` | Update project and members | destructive |
-| `create_repository` | Create repository | write |
-| `get_platform_guide` | Get platform guide | read |
-| `read_docs` | Read product documentation | read |
-| `get_organization_rules` | Get organization rules for agents | read |
-| `get_project_rules` | Get project rules for agents | read |
-| `set_organization_rules` | Set organization rules for agents | destructive |
-| `set_project_rules` | Set project rules for agents | destructive |
-| `list_skills` | List team skills | read |
-| `get_skill` | Get team skill | read |
-| `read_skill_file` | Read team skill file | read |
-| `create_skill` | Create team skill | write |
-| `update_skill` | Update team skill | destructive |
-| `delete_skill` | Delete team skill | destructive |
-
-</details>
-
-<details>
-<summary><b>Personal to-dos and time tracking</b> (17)</summary>
-
-| Tool | Title | Kind |
-|---|---|---|
-| `list_todo` | List my to-dos | read |
-| `list_todo_history` | List completed to-dos | read |
-| `create_todo` | Create to-do | write |
-| `update_todo` | Update to-do | destructive |
-| `complete_todo` | Complete to-do | write |
-| `reopen_todo` | Reopen to-do | write |
-| `reorder_todo` | Reorder to-dos | write |
-| `delete_todo` | Delete to-do | destructive |
-| `convert_todo_to_issue` | Convert to-do to issue | write |
-| `list_time_entries` | List time entries | read |
-| `get_current_timer` | Get my running timer | read |
-| `log_time` | Log time | write |
-| `update_time_entry` | Update time entry | destructive |
-| `delete_time_entry` | Delete time entry | destructive |
-| `start_timer` | Start timer | write |
-| `pause_timer` | Pause timer | write |
-| `resume_timer` | Resume timer | write |
+| Tool | Title | Kind | Operations (`method`) |
+|---|---|---|---|
+| `whoami` | Get my profile | read |  |
+| `people_read` | Find and resolve people | read | `find_people`, `resolve_people` |
+| `get_project_rules` | Get project rules for agents | read |  |
+| `list_skills` | List team skills | read |  |
+| `get_skill` | Get team skill | read |  |
+| `read_skill_file` | Read team skill file | read |  |
+| `get_organization_rules` | Get organization rules for agents | read |  |
+| `skill_write` | Create or update a skill | write, destructive | `create_skill`, `update_skill` |
+| `delete_skill` | Delete team skill | write, destructive |  |
+| `rules_write` | Edit agent rules | write, destructive | `set_organization_rules`, `set_project_rules` |
+| `get_platform_guide` | Get platform guide | read |  |
+| `read_docs` | Read product documentation | read |  |
+| `list_projects` | List projects | read |  |
+| `create_project` | Create project | write |  |
+| `project_read` | Read a project | read | `get_project`, `list_project_members` |
+| `update_project` | Update project and members | write, destructive |  |
+| `list_repositories` | List repositories | read |  |
+| `create_repository` | Create repository | write |  |
+| `list_issues` | List issues | read |  |
+| `get_issue` | Get issue | read |  |
+| `list_issue_statuses` | List issue statuses | read |  |
+| `create_issue` | Create issue | write |  |
+| `subtasks_write` | Create subtasks | write | `create_subtask`, `create_subtasks` |
+| `issue_links_write` | Edit issue links and watchers | write, destructive | `set_issue_parents`, `link_issue_code`, `unlink_issue_code`, `add_issue_watcher`, `remove_issue_watcher` |
+| `issue_read` | Read issue details | read | `list_checklist`, `get_issue_comment`, `list_issue_boards`, `list_issue_code_links`, `list_issue_watchers`, `list_description_versions`, `get_description_version`, `list_deleted_issues`, `list_project_tags` |
+| `checklist_write` | Add or tick checklist items | write | `add_checklist`, `complete_checklist_items` |
+| `checklist_edit` | Edit a checklist item | write, destructive | `update_checklist_item`, `promote_checklist_item` |
+| `update_issue` | Update issue | write, destructive |  |
+| `comment_issue` | Comment on issue | write |  |
+| `board_read` | Read boards and sprints | read | `list_boards`, `get_board`, `list_sprints` |
+| `issue_placement_write` | Place an issue on boards and sprints | write, destructive | `add_issue_to_board`, `remove_issue_from_board`, `set_card_rank`, `add_issue_to_sprint`, `remove_issue_from_sprint` |
+| `project_settings_read` | Read project issue settings | read | `list_issue_fields`, `get_status_usage` |
+| `issue_field_write` | Edit custom issue fields | write, destructive | `create_issue_field`, `update_issue_field`, `reorder_issue_fields`, `add_issue_field_option`, `update_issue_field_option`, `reorder_issue_field_options` |
+| `issue_field_delete` | Delete a custom field or option | write, destructive | `delete_issue_field`, `delete_issue_field_option` |
+| `set_issue_custom_values` | Set issue custom field values | write, destructive |  |
+| `issue_status_write` | Edit issue statuses | write, destructive | `create_issue_status`, `update_issue_status`, `reorder_issue_statuses` |
+| `issue_status_remove` | Reassign and delete an issue status | write, destructive | `reassign_issue_status`, `delete_issue_status` |
+| `board_write` | Create or edit a board | write, destructive | `create_board`, `update_board`, `set_board_columns` |
+| `delete_board` | Delete board | write, destructive |  |
+| `document_read` | Read documents and folders | read | `get_document`, `list_document_folders`, `list_document_revisions`, `get_document_revision` |
+| `document_create` | Create a document or folder | write | `create_document`, `create_document_folder` |
+| `document_folder_write` | Rename, move or archive a folder | write, destructive | `rename_document_folder`, `move_document_folder`, `archive_document_folder`, `restore_document_folder` |
+| `document_delete` | Delete a document or folder | write, destructive | `delete_document`, `delete_document_folder` |
+| `list_documents` | List documents | read |  |
+| `document_write` | Edit, move or archive a document | write, destructive | `update_document`, `move_document`, `archive_document`, `restore_document`, `restore_document_revision` |
+| `sprint_lifecycle` | Create, start or complete a sprint | write, destructive | `create_sprint`, `start_sprint`, `complete_sprint` |
+| `sprint_write` | Edit a sprint | write, destructive | `update_sprint`, `carry_over_sprint_issues` |
+| `delete_sprint` | Delete sprint | write, destructive |  |
+| `bulk_update_issues` | Update issues in bulk | write, destructive |  |
+| `issues_delete` | Delete issues | write, destructive | `delete_issue`, `bulk_delete_issues` |
+| `issue_restore` | Restore an issue or its description | write, destructive | `restore_issue`, `restore_description_version` |
+| `purge_issue` | Permanently erase issue | write, destructive |  |
+| `move_issue` | Move issue to another project | write, destructive |  |
+| `list_issue_comments` | List issue comments | read |  |
+| `comment_write` | Edit a comment or react | write, destructive | `update_issue_comment`, `toggle_reaction` |
+| `issue_item_delete` | Delete a comment or checklist item | write, destructive | `delete_issue_comment`, `delete_checklist_item` |
+| `read_attachment` | Read attachment | read |  |
+| `list_code_reviews` | List code reviews | read |  |
+| `review_read` | Read a merge request | read | `get_code_review`, `get_code_review_commits`, `get_code_review_messages`, `get_code_review_message`, `get_review_merge_policy`, `list_review_issues`, `list_review_viewed_files` |
+| `create_code_review` | Create merge request | write |  |
+| `delete_code_review` | Delete code review | write, destructive |  |
+| `review_write` | Change a merge request's status or reviewers | write, destructive | `set_code_review_status`, `set_code_review_reviewers`, `add_code_review_reviewer`, `remove_code_review_reviewer` |
+| `review_participate` | Take part in a code review | write | `reply_code_review`, `set_my_review_status`, `set_review_file_viewed`, `finish_review_work`, `resume_review_work` |
+| `merge_code_review` | Merge code review | write, destructive |  |
+| `review_diff_read` | Read a merge request's changes | read | `get_review_outline`, `get_code_review_changes`, `get_code_review_diff`, `get_review_patch` |
+| `agent_run_write` | Start or finish an agent run | write | `start_agent_run`, `finish_agent_run` |
+| `ask_human` | Ask person who started the run | write |  |
+| `pipeline_read` | Read pipelines, runs, logs and tests | read | `list_pipelines`, `list_pipeline_runs`, `get_pipeline_run`, `get_step_logs`, `get_run_logs`, `get_run_tests` |
+| `environment_read` | Read environments and deployments | read | `list_environments`, `list_deployments`, `get_deployment`, `get_deployment_changes`, `compare_environments`, `get_service_declaration`, `list_clusters`, `list_namespace_options` |
+| `run_pipeline` | Run pipeline | write, destructive |  |
+| `deploy_service` | Deploy service | write, destructive |  |
+| `approve_deployment` | Approve deployment | write, destructive |  |
+| `branch_read` | Read branches and tags | read | `list_branches`, `get_branch`, `list_refs` |
+| `delete_branch` | Delete branch | write, destructive |  |
+| `merge_branch` | Merge branch without review | write, destructive |  |
+| `rebase_branch` | Rebase branch | write, destructive |  |
+| `commit_read` | Read commit history and compare refs | read | `list_commits`, `list_file_commits`, `compare_refs` |
+| `read_repo_file` | Read repository file | read |  |
+| `list_repo_files` | List repository directory | read |  |
+| `search_repo_files` | Search repository files by path | read |  |
+| `search_repo_code` | Search repository code | read |  |
+| `find_symbol` | Find symbol definition | read |  |
+| `blame_repo_file` | Blame repository file | read |  |
+| `get_commit_diff` | Get commit diff | read |  |
+| `get_commit_patch` | Get commit patch | read |  |
+| `repository_read` | Read a repository | read | `get_repository`, `get_repository_url` |
+| `pipeline_run_control` | Cancel or rerun a pipeline run | write, destructive | `cancel_pipeline_run`, `rerun_pipeline_run`, `rerun_step` |
+| `commit_repo_files` | Commit files to repository | write, destructive |  |
+| `service_read` | Read a service's state and previews | read | `get_service_operations`, `get_service_operation`, `get_service_pods`, `get_service_logs`, `preview_deployment`, `preview_rollback` |
+| `rollback_service` | Roll back service | write, destructive |  |
+| `service_control` | Scale or restart a service | write, destructive | `scale_service`, `restart_service` |
+| `promote_environment` | Promote between environments | write, destructive |  |
+| `package_read` | Read packages | read | `list_packages`, `list_package_versions`, `list_package_files`, `get_package_download_url` |
+| `list_secrets` | List secret names | read |  |
+| `delete_secret` | Delete secret | write, destructive |  |
+| `update_environment_config` | Replace environment config | write, destructive |  |
+| `create_environment` | Create environment | write |  |
+| `todo_read` | Read my to-do list | read | `list_todo`, `list_todo_history` |
+| `todo_write` | Add, tick or reorder to-do items | write | `create_todo`, `complete_todo`, `reopen_todo`, `reorder_todo`, `convert_todo_to_issue` |
+| `update_todo` | Update to-do | write, destructive |  |
+| `delete_todo` | Delete to-do | write, destructive |  |
+| `time_read` | Read time entries and the timer | read | `list_time_entries`, `get_current_timer` |
+| `time_write` | Log time or run the timer | write | `log_time`, `start_timer`, `pause_timer`, `resume_timer` |
+| `update_time_entry` | Update time entry | write, destructive |  |
+| `delete_time_entry` | Delete time entry | write, destructive |  |
+| `call_read` | Read a call transcript or analysis | read | `read_call_transcript`, `read_call_analysis` |
+| `search_knowledge` | Search team knowledge | read |  |
+| `get_entity_context` | Get full context of an item | read |  |
+| `get_thread` | Get conversation thread | read |  |
+| `list_related` | List related items | read |  |
+| `find_by_reference` | Find by key or reference | read |  |
+| `explain_code_history` | Explain code history | read |  |
 
 </details>
 
@@ -593,7 +400,7 @@ The live list, with full descriptions and annotations, is what your client recei
 **Tools say what they do.** Every tool carries MCP annotations:
 
 - Read-only tools, almost half of them, are marked `readOnlyHint`.
-- Tools that deploy, roll back, merge or rebase, delete, commit to a branch, run pipelines, change secrets, delete or bulk-edit issues, change a project's visibility or move an issue to another project are marked `destructiveHint`.
+- Tools that deploy, roll back, merge or rebase, delete, commit to a branch, run pipelines, delete secrets, delete or bulk-edit issues, change a project's visibility or move an issue to another project are marked `destructiveHint`.
 - So are tools that overwrite or remove existing content, even when the change can be restored from history: editing an issue, a document or a comment, replacing a list of reviewers or parents, removing a link or a watcher, archiving, closing a review, moving a document.
 - Tools that only add data or set a state mark (create, comment, log time, mark done or viewed, reorder) are not destructive.
 - `create_repository` is marked `openWorldHint`: with `importUrl` the Code4 server clones a repository from the external address you give, and with `importMirror` keeps fetching from it. All other tools are marked `openWorldHint: false`: they only call the Code4 API.
@@ -602,7 +409,7 @@ The live list, with full descriptions and annotations, is what your client recei
 
 **What Code4 enforces regardless of the client.**
 
-- Secret values cannot be read back from the secret store: tools return secret names only. Logs are masked, but a step that prints a transformed secret can still expose it.
+- No tool takes a password, a token or a secret value. Secret values cannot be read or written through the server: tools return secret names only, and you enter a value in the Code4 app. A repository that needs a login is imported in the Code4 app as well. Logs are masked, but a step that prints a transformed secret can still expose it.
 - Moving a document or a folder to a place with different viewers is only previewed until the call is repeated with an explicit confirmation.
 - Protected environments apply to the assistant the same way they apply to you: a deploy needs your deploy permission and waits for approval where the environment requires it. If you are an approver, the assistant can cast your vote, and that tool is marked `destructiveHint`.
 - Merging a merge request checks the branch protection rules, such as required approvals.
@@ -642,7 +449,7 @@ Your client may not be supported yet. Write to support@code4.space with the clie
 Restart the client or start a new conversation. If you added the server by hand and use the commands from Code4, check that the server is named `c4`.
 
 **VS Code reports too many tools.**
-Open **Configure Tools** in the chat view and turn off tool groups you do not need. VS Code sends at most 128 tools per request.
+Code4 lists 112 tools, under VS Code's limit of 128 per request. With other servers connected the total can exceed it: open **Configure Tools** in the chat view and turn off the tools you do not need.
 
 **Cline shows a 405 error.**
 Set `"type": "streamableHttp"` in `cline_mcp_settings.json`.
